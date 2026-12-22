@@ -5,6 +5,9 @@ on:
     # Retargeting a pull request to another base branch fires "edited".
     types: [opened, synchronize, reopened, edited]
 
+permissions:
+  contents: read
+
 jobs:
   no-autosquash-commits:
     name: No fixup!, squash! or amend! commits
@@ -14,6 +17,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Look for commits meant to be autosquashed
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
